@@ -5,7 +5,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>You Rice Me Up: Predicting Philippine Rice Price Movements from Weather</title>
+    <title>
+      You Rice Me Up: Predicting Philippine Rice Price Movements from Weather
+    </title>
     <!-- TITLE ON BAR -->
     <!-- FONTS: Newsreader (headings) and Inter (everything else), from Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -172,14 +174,14 @@
             fluctuations of its market price directly impact general household
             food security, farmer livelihoods, and overall economic stability
             (Cororaton et al., 2018). The domestic price of rice in the country
-            is highly sensitive to the amount of crop supply available. As
-            such, the country’s severe exposure to climate variability and its
-            extreme climatic conditions serve as frequent triggers of price
-            volatility (Nguyen et al., 2024; Stuecker et al., 2018). Considering
-            the agricultural structure and landscape of the country, being able
-            to anticipate such changes serves as a boon not only for farmers
-            and consumers, but also for policymakers and local government
-            units. This presents the gap in being able to assess whether local
+            is highly sensitive to the amount of crop supply available. As such,
+            the country’s severe exposure to climate variability and its extreme
+            climatic conditions serve as frequent triggers of price volatility
+            (Nguyen et al., 2024; Stuecker et al., 2018). Considering the
+            agricultural structure and landscape of the country, being able to
+            anticipate such changes serves as a boon not only for farmers and
+            consumers, but also for policymakers and local government units.
+            This presents the gap in being able to assess whether local
             meteorological conditions can act as a predictive signal for the
             price movements of rice at the city level.
           </p>
@@ -234,15 +236,16 @@
             the group combined by <strong>city and month</strong> for
             <strong>2020 to 2023</strong>: monthly retail prices from PSA
             OpenSTAT and daily weather data from Kaggle. The combined dataset
-            has <strong>16 columns</strong> and <strong>6,576 data rows</strong>,
-            with records for different cities and months. Its features are the
-            prices of three (3) types of rice, namely regular-milled,
-            well-milled, and special, and nine (9) weather measurements: mean,
-            maximum, and minimum temperature; precipitation amount and hours;
-            maximum wind speed and gusts; shortwave radiation; and FAO
-            evapotranspiration. The target is a label of 1 if a rice variety’s
-            price is higher in the next month and 0 if it is lower or unchanged.
-            Each rice variety is modeled separately.
+            has <strong>16 columns</strong> and
+            <strong>6,576 data rows</strong>, with records for different cities
+            and months. Its features are the prices of three (3) types of rice,
+            namely regular-milled, well-milled, and special, and nine (9)
+            weather measurements: mean, maximum, and minimum temperature;
+            precipitation amount and hours; maximum wind speed and gusts;
+            shortwave radiation; and FAO evapotranspiration. The target is a
+            label of 1 if a rice variety’s price is higher in the next month and
+            0 if it is lower or unchanged. Each rice variety is modeled
+            separately.
           </p>
 
           <div class="table-scroll">
@@ -602,10 +605,11 @@
                 not by comparing a city-month record with similar records from
                 the training dataset. We implemented it using
                 <em>Euclidean distance (Minkowski distance with p = 2)</em> on
-                standardized features. It finds the <em>k nearest records</em>
-                and uses <em>majority voting</em> to determine the prediction.
-                We test different values of <em>k</em> and select the one with
-                the highest validation macro-F1 score.
+                standardized features. It finds the
+                <em>k nearest records</em> and uses <em>majority voting</em> to
+                determine the prediction. We test different values of
+                <em>k</em> and select the one with the highest validation
+                macro-F1 score.
               </p>
             </article>
             <article class="card">
@@ -633,10 +637,10 @@
                 record is misclassified, the weights are updated using the
                 <em>learning rate</em> and the difference between the actual and
                 predicted output. The weights start at zero, and the training
-                rows are shuffled each epoch using a fixed seed of
-                <em>170</em>. We try learning rates of 0.001, 0.01, and 0.1 and
-                epoch limits of 10, 50, and 100, and select the setting with the
-                best validation macro-F1. Training stops at the epoch limit, or
+                rows are shuffled each epoch using a fixed seed of <em>170</em>.
+                We try learning rates of 0.001, 0.01, and 0.1 and epoch limits
+                of 10, 50, and 100, and select the setting with the best
+                validation macro-F1. Training stops at the epoch limit, or
                 earlier if an epoch has no mistakes.
               </p>
             </article>
@@ -762,7 +766,9 @@
                   <td>
                     Learning rate = 0.001, 0.01, 0.1; epoch limit = 10, 50, 100
                   </td>
-                  <td>Weights start at 0; rows shuffled each epoch (seed 170)</td>
+                  <td>
+                    Weights start at 0; rows shuffled each epoch (seed 170)
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -800,20 +806,19 @@
           <h3>k-Nearest Neighbors</h3>
           <p>
             kNN did not beat the persistence baseline in any configuration. Its
-            test macro-F1 stayed between 0.450 and 0.460, compared with 0.498
-            to 0.517 for persistence, and adding weather changed it by less
-            than 0.01. The tuning results also point to a weak signal. With
-            weather features, <em>k</em> = 1 was usually chosen and validation
-            scores fell as <em>k</em> grew, which means averaging more
-            weather-similar months did not help. The test results were lowered
-            further by a shift in class balance, since “up” made up 43 to 48%
-            of the training labels but 68 to 74% of the 2023 labels (Lipton et
-            al., 2018). kNN followed the training majority and predicted “up”
-            too rarely (only 27% of the well-milled price-only test rows), so
-            it missed most of the actual rises. In the price-plus-weather set,
-            nine of the eleven features are weather, which can also weaken the
-            distance calculation when features carry little information
-            (Halder et al., 2024).
+            test macro-F1 stayed between 0.450 and 0.460, compared with 0.498 to
+            0.517 for persistence, and adding weather changed it by less than
+            0.01. The tuning results also point to a weak signal. With weather
+            features, <em>k</em> = 1 was usually chosen and validation scores
+            fell as <em>k</em> grew, which means averaging more weather-similar
+            months did not help. The test results were lowered further by a
+            shift in class balance, since “up” made up 43 to 48% of the training
+            labels but 68 to 74% of the 2023 labels (Lipton et al., 2018). kNN
+            followed the training majority and predicted “up” too rarely (only
+            27% of the well-milled price-only test rows), so it missed most of
+            the actual rises. In the price-plus-weather set, nine of the eleven
+            features are weather, which can also weaken the distance calculation
+            when features carry little information (Halder et al., 2024).
           </p>
 
           <h3>Gaussian Naive Bayes</h3>
@@ -836,7 +841,57 @@
           <p class="placeholder">Coming soon.</p>
 
           <h3>Synthesis and Limitations</h3>
-          <p class="placeholder">Coming soon.</p>
+          <p>
+            Although numerous studies have examined the relationship between
+            weather conditions and rice prices, other economic factors may also
+            contribute to fluctuations in rice prices in the Philippines. These
+            factors include rice production, supply and demand, consumption,
+            production costs, and international market conditions. Understanding
+            these factors provides a broader perspective on the determinants of
+            rice prices and helps establish the importance of examining weather
+            as one of the possible influences.
+          </p>
+
+          <p>
+            Beltran (2024) identified production growth, rice inventory growth,
+            and population growth as factors influencing rice prices in the
+            Philippines, emphasizing the importance of supply, demand, and
+            effective stock management in reducing shortages and price
+            volatility. Similarly, Lim (2023) examined rice production,
+            consumption, and prices across fifteen rice-producing regions,
+            finding that production area and irrigation costs significantly
+            affect rice production, while fertilizer costs have a minimal but
+            significant effect on regularly milled rice prices. The study also
+            highlighted how increasing rice consumption may affect
+            self-sufficiency and lead to imports when domestic production is
+            insufficient. Together, these findings suggest that rice price
+            movements are influenced by interconnected factors related to
+            production, supply, and demand.
+          </p>
+
+          <p>
+            Meanwhile, Reyes et al. (2010) examined the effects of changes in
+            rice and fuel prices on poverty in the Philippines. Their study
+            discussed how domestic rice and fuel prices are influenced by
+            international market conditions and how increases in these prices
+            affect different groups of households. The findings showed that the
+            effects of rising rice and fuel prices vary depending on household
+            income, geographical location, and employment sector. This
+            highlights the importance of considering international market
+            conditions and fuel costs, as these may influence domestic rice
+            prices and the overall cost of living.
+          </p>
+
+          <p>
+            Taken together, these studies demonstrate that rice prices in the
+            Philippines are influenced by several interconnected factors beyond
+            weather conditions alone. Production levels, inventory management,
+            population growth, consumption patterns, and international market
+            changes all contribute to the movement of rice prices. These
+            findings provide a foundation for examining the relationship between
+            weather conditions and rice prices while recognizing that other
+            economic factors may also influence price fluctuations.
+          </p>
         </section>
 
         <section id="conclusion">
@@ -846,6 +901,15 @@
 
         <section id="references">
           <h2>References</h2>
+          <p class="ref">
+            Beltran, G. S. (2024). Determinants of rice prices in the
+            Philippines: Recommendations for policy reforms to reduce supply and
+            price volatility [Technical paper, Philippine Tax Academy].
+            <a
+              href="https://doftaxacademy.gov.ph/wp-content/uploads/2024/04/Rice-Research-2-20-2024.pdf"
+              >https://doftaxacademy.gov.ph/wp-content/uploads/2024/04/Rice-Research-2-20-2024.pdf</a
+            >
+          </p>
           <p class="ref">
             Cororaton, C., Tiongco, M., Inocencio, A., Siriban-Manalang, A. B.,
             &amp; Lamberte, A. (2018). Climate change, food availability, and
@@ -874,6 +938,17 @@
             >
           </p>
           <p class="ref">
+            Lim, C. T. N. (2023). Empirical analysis of rice prices, production,
+            and consumption in the Philippines: Implications for
+            self-sufficiency policy.
+            <em>Review of Integrative Business and Economics Research, 13</em
+            >(2).
+            <a
+              href="https://buscompress.com/uploads/3/4/9/8/34980536/riber_13-2_02_k23-078_19-37.pdf"
+              >https://buscompress.com/uploads/3/4/9/8/34980536/riber_13-2_02_k23-078_19-37.pdf</a
+            >
+          </p>
+          <p class="ref">
             Lipton, Z., Wang, Y.-X., &amp; Smola, A. (2018). Detecting and
             correcting for label shift with black box predictors.
             <em
@@ -897,6 +972,15 @@
             Towards Data Science. 
             <a href=https://towardsdatascience.com/naive-bayes-from-scratch-with-tensorflow-6e04c5a25947>
             https://towardsdatascience.com/naive-bayes-from-scratch-with-tensorflow-6e04c5a25947</a>
+          </p>
+          <p class="ref">
+            Reyes, C. M., Sobrevinas, A. B., Bancolita, J., &amp; De Jesus, J.
+            (2010). Analysis of the impact of changes in the prices of rice and
+            fuel on poverty in the Philippines.
+            <em>DLSU Business &amp; Economics Review, 20</em>(1).
+            <a href="https://doi.org/10.59588/2243-786x.1336"
+              >https://doi.org/10.59588/2243-786x.1336</a
+            >
           </p>
           <p class="ref">
             Stuecker, M. F., Tigchelaar, M., &amp; Kantar, M. B. (2018). Climate
@@ -925,18 +1009,26 @@
                   />
                 </div>
                 <div class="team-info">
-                  <h3><span class="given">Franchesca Niña Marie M.</span> <span class="surname">Alvis</span></h3>
-                  <a class="team-email" href="mailto:fmalvis@up.edu.ph">fmalvis@up.edu.ph</a>
+                  <h3>
+                    <span class="given">Franchesca Niña Marie M.</span>
+                    <span class="surname">Alvis</span>
+                  </h3>
+                  <a class="team-email" href="mailto:fmalvis@up.edu.ph"
+                    >fmalvis@up.edu.ph</a
+                  >
                 </div>
               </div>
               <ul class="contrib-list">
-              <li>Brainstormed ideas for the Group Name</li>
-              <li>Filled out dataset proposals and reframed them</li>
-              <li>Preprocessed the dataset to be used for the project</li>
-              <li>Implemented Gaussian Naive Bayes</li>
-              <li>Wrote the Dataset section</li>
-              <li>Wrote the Results and Discussion section</li>
-              <li>Final proofreading and checking the page against the guidelines</li>
+                <li>Brainstormed ideas for the Group Name</li>
+                <li>Filled out dataset proposals and reframed them</li>
+                <li>Preprocessed the dataset to be used for the project</li>
+                <li>Implemented Gaussian Naive Bayes</li>
+                <li>Wrote the Dataset section</li>
+                <li>Wrote the Results and Discussion section</li>
+                <li>
+                  Final proofreading and checking the page against the
+                  guidelines
+                </li>
               </ul>
             </article>
             <article class="card team-card">
@@ -953,18 +1045,25 @@
                   />
                 </div>
                 <div class="team-info">
-                  <h3><span class="given">Yvonne Mari C.</span> <span class="surname">Belonio</span></h3>
-                  <a class="team-email" href="mailto:ycbelonio@up.edu.ph">ycbelonio@up.edu.ph</a>
+                  <h3>
+                    <span class="given">Yvonne Mari C.</span>
+                    <span class="surname">Belonio</span>
+                  </h3>
+                  <a class="team-email" href="mailto:ycbelonio@up.edu.ph"
+                    >ycbelonio@up.edu.ph</a
+                  >
                 </div>
               </div>
               <ul class="contrib-list">
-              <li>Brainstormed ideas for the Group Name</li>
-              <li>Filled out dataset proposals and reframed them</li>
-              <li>Preprocessed the dataset to be used for the project</li>
-              <li>Wrote the README and the code comments</li>
-              <li>Wrote the Methods section</li>
-              <li>Wrote the Discussion section</li>
-              <li>Gathered the references and the review of related literature</li>
+                <li>Brainstormed ideas for the Group Name</li>
+                <li>Filled out dataset proposals and reframed them</li>
+                <li>Preprocessed the dataset to be used for the project</li>
+                <li>Wrote the README and the code comments</li>
+                <li>Wrote the Methods section</li>
+                <li>Wrote the Discussion section</li>
+                <li>
+                  Gathered the references and the review of related literature
+                </li>
               </ul>
             </article>
             <article class="card team-card">
@@ -981,18 +1080,26 @@
                   />
                 </div>
                 <div class="team-info">
-                  <h3><span class="given">Nestor Victus T.</span> <span class="surname">Bulatao</span></h3>
-                  <a class="team-email" href="mailto:ntbulatao@up.edu.ph">ntbulatao@up.edu.ph</a>
+                  <h3>
+                    <span class="given">Nestor Victus T.</span>
+                    <span class="surname">Bulatao</span>
+                  </h3>
+                  <a class="team-email" href="mailto:ntbulatao@up.edu.ph"
+                    >ntbulatao@up.edu.ph</a
+                  >
                 </div>
               </div>
               <ul class="contrib-list">
-              <li>Brainstormed ideas for the Group Name</li>
-              <li>Preprocessed the dataset to be used for the project</li>
-              <li>Implemented the perceptron</li>
-              <li>Wrote the Problem Statement and Motivation section</li>
-              <li>Wrote the Abstract section</li>
-              <li>Wrote the Results and Discussion section</li>
-              <li>Final proofreading and checking the page against the guidelines</li>
+                <li>Brainstormed ideas for the Group Name</li>
+                <li>Preprocessed the dataset to be used for the project</li>
+                <li>Implemented the perceptron</li>
+                <li>Wrote the Problem Statement and Motivation section</li>
+                <li>Wrote the Abstract section</li>
+                <li>Wrote the Results and Discussion section</li>
+                <li>
+                  Final proofreading and checking the page against the
+                  guidelines
+                </li>
               </ul>
             </article>
             <article class="card team-card">
@@ -1009,24 +1116,38 @@
                   />
                 </div>
                 <div class="team-info">
-                  <h3><span class="given">Mikhail Adrian Jude S.</span> <span class="surname">Perlas</span></h3>
-                  <a class="team-email" href="mailto:msperlas@up.edu.ph">msperlas@up.edu.ph</a>
+                  <h3>
+                    <span class="given">Mikhail Adrian Jude S.</span>
+                    <span class="surname">Perlas</span>
+                  </h3>
+                  <a class="team-email" href="mailto:msperlas@up.edu.ph"
+                    >msperlas@up.edu.ph</a
+                  >
                 </div>
               </div>
               <ul class="contrib-list">
-              <li>Created the GitHub repository</li>
-              <li>Filled out dataset proposals and reframed them</li>
-              <li>Wrote the Milestone documents</li>
-              <li>Wrote the main and shared module for loading the data, standardizing features, the train/validation/test split, tuning, and scoring</li>
-              <li>Implemented kNN</li>
-              <li>Set up the HTML structure, styling, and the GitHub Pages deployment</li>
-              <li>Wrote the Experimental Setup section</li>
-              <li>Wrote the Results and Discussion section</li>
+                <li>Created the GitHub repository</li>
+                <li>Filled out dataset proposals and reframed them</li>
+                <li>Wrote the Milestone documents</li>
+                <li>
+                  Wrote the main and shared module for loading the data,
+                  standardizing features, the train/validation/test split,
+                  tuning, and scoring
+                </li>
+                <li>Implemented kNN</li>
+                <li>
+                  Set up the HTML structure, styling, and the GitHub Pages
+                  deployment
+                </li>
+                <li>Wrote the Experimental Setup section</li>
+                <li>Wrote the Results and Discussion section</li>
               </ul>
             </article>
           </div>
           <div class="repo-cta">
-            <p>The code for all three methods and the saved results is on GitHub.</p>
+            <p>
+              The code for all three methods and the saved results is on GitHub.
+            </p>
             <a
               class="pill pill-icon"
               href="https://github.com/allhailmikeyl/ai-project-170"
