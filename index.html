@@ -817,7 +817,20 @@
           </p>
 
           <h3>Gaussian Naive Bayes</h3>
-          <p class="placeholder">Coming soon.</p>
+          <p>Across the three rice varieties, the weather-only Naive Bayes model had accuracy scores 
+            ranging from 0.376 to 0.453 and macro-F1 scores from 0.372 to 0.446. It performed best for 
+            well-milled and regular-milled rice, while the price-weather model performed better for special rice. 
+            The price-weather model obtained accuracy scores from 0.386 to 0.429 and macro-F1 scores from 0.385 to 0.420. 
+            Finally, price-only scored the lowest, with an accuracy of 0.333-0.375 and macro-F1 of 0.326-0.358. 
+            Given these results, Naive Bayes did not outperform the persistence baseline in any configuration. 
+            One possible factor is the label distribution difference between the training and test sets. 
+            It can be observed that “up” appears less frequently in the training labels (43% to 48%) compared to the 
+            testing labels (68% to 74%). As Naive Bayes uses the class prior calculated from the training phase during 
+            testing, this mismatch can skew the prediction toward the opposite class or label (“not up”). 
+            Aside from this, assigning regional prices to cities may have caused price and label information to be 
+            repeated. As a result, regions with more cities may have more influence on the class priors and feature 
+            statistics (mean and variance) that Naive Bayes learns.
+          </p>
 
           <h3>Perceptron</h3>
           <p class="placeholder">Coming soon.</p>
