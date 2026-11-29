@@ -1,4 +1,4 @@
-# AI Project 170
+# You Rice Me Up: Predicting Philippine Rice Price Movements from Weather
 
 This repository contains the source code and project website for **AI Project 170**, a machine learning project that predicts whether the retail price of rice in a Philippine city will increase, decrease, or stay the same in the following month using historical rice prices and weather data.
 
@@ -7,7 +7,7 @@ This repository contains the source code and project website for **AI Project 17
 
 ## Project Page
 
-**[Visit the AI Project 170 Website](https://allhailmikeyl.github.io/ai-project-170/)**
+**[Visit the "You Rice Me Up" Website](https://allhailmikeyl.github.io/ai-project-170/)**
 
 Explore the project's problem statement, datasets, machine learning methods, experimental setup, results, and conclusions.
 
