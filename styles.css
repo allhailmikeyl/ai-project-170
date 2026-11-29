@@ -29,6 +29,10 @@
   --series-1: #2f6b3a;     /* chart colors */
   --series-2: #b7791f;
   --series-3: #2b6f9e;
+  --cm-good: #2f6b3a;      /* confusion matrix: correct */
+  --cm-bad: #b5532a;       /* confusion matrix: wrong */
+  --ref-1: #c2415f;        /* chart baseline lines: majority */
+  --ref-2: #7c5cbf;        /* chart baseline lines: persistence */
 
   color-scheme: light;     /* makes scrollbars and form controls match */
 }
@@ -49,6 +53,10 @@
   --series-1: #7fc98a;
   --series-2: #e6b84a;
   --series-3: #6cb4d9;
+  --cm-good: #7fc98a;
+  --cm-bad: #e8906b;
+  --ref-1: #f0809a;
+  --ref-2: #b39ae8;
 
   color-scheme: dark;
 }
@@ -62,8 +70,8 @@ html {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .pill, .site-nav a::after { transition: none; }
-  .card:hover, .card:focus-within, .pill:hover { transform: none; }
+  .card, figure.cm, .cm-table td, .pill, .site-nav a::after { transition: none; }
+  .card:hover, .card:has(:focus-visible), figure.cm:hover, figure.cm:has(:focus-visible), .pill:hover { transform: none; }
 }
 
 body {
@@ -223,6 +231,14 @@ main section:first-child { border-top: 0; }
   max-width: 40rem;
   margin: 0 auto 1rem;
 }
+.hero h1 .title-sub {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.5em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+}
 .hero .kicker {
   color: var(--accent-2);
   font-weight: 700;
@@ -277,17 +293,29 @@ main section:first-child { border-top: 0; }
 main ul, main ol { margin: 0 0 0.85rem; padding-left: 1.4rem; }
 main li { margin-bottom: 0.4rem; }
 
-/* Justified text, with hyphenation so the gaps between words stay small (wide screens only) */
+/* Justified text on wide screens only. Hyphenation is off so words are never split ("analy-sis") */
 @media (min-width: 40rem) {
-  main section > p, main li { text-align: justify; hyphens: auto; }
+  main section > p, main li { text-align: justify; hyphens: none; }
 }
-main section > h3 { margin-top: 1.6rem; }
+
+/* Reference list: hanging indent, left-aligned so long DOI links do not leave wide gaps */
+.ref { padding-left: 2rem; text-indent: -2rem; text-align: left; }
+main section > h3 { margin-top: 2.6rem; margin-bottom: 0.6rem; }
+main section > h2 + h3 { margin-top: 1rem; }   /* a subheading right under the section heading needs less room */
 
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 1rem;
   margin: 1rem 0;
+}
+
+/* Methods: one full-width card per method (method name as a header, description below it, justified) */
+.method-rows { grid-template-columns: 1fr; }
+.method-rows .card h3 { margin: 0 0 0.5rem; }
+.method-rows .card p { margin: 0; }
+@media (min-width: 40rem) {
+  .method-rows .card p { text-align: justify; hyphens: none; }
 }
 
 /* 7. COMPONENTS ---------------------------------------------------------- */
@@ -304,7 +332,7 @@ main section > h3 { margin-top: 1.6rem; }
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .card:hover,
-.card:focus-within {
+.card:has(:focus-visible) {
   transform: translateY(-6px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
   border-color: var(--accent);
@@ -340,6 +368,79 @@ figure.diagram figcaption {
 .dg-arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
 .dg-head  { fill: var(--muted); }
 
+/* Members: photo on one side, contributions on the other (reuses .card) */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+.team-card { padding: 1.1rem 1rem; }
+.team-head {   /* photo on the left, name and email next to it; the contributions go below, from the left edge */
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+.team-photo {
+  position: relative;
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hero-from);
+  border: 2px solid var(--line);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+/* If the photo file is missing, the onerror attribute in the HTML removes it and the initials show */
+.team-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.team-info { min-width: 0; }
+.team-info h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+.team-info h3 .given,
+.team-info h3 .surname { display: block; }
+.team-info h3 .given { white-space: nowrap; }   /* every name sits on two lines: given names, then surname */
+.team-email { display: inline-block; font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.team-email:hover { color: var(--accent); }
+.team-card ul { margin: 0; padding-left: 1.2rem; font-size: 0.92rem; }
+.team-card li { margin: 0.25rem 0; text-align: left; }
+/* "Show all / Show less" button under a long contribution list (added by script.js) */
+.contrib-toggle {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 0.92rem var(--font);
+  cursor: pointer;
+}
+.contrib-toggle:hover { text-decoration: underline; }
+.contrib-toggle::after { content: "\25BE"; margin-left: 0.35rem; }                    /* ▾ */
+.contrib-toggle[aria-expanded="true"]::after { content: "\25B4"; }                    /* ▴ */
+
+/* Repository button (centered, with the GitHub icon) */
+.repo-cta { margin-top: 2.25rem; text-align: center; }
+.repo-cta p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.9rem; }
+.repo-cta .repo-path { margin: 0.6rem 0 0; font-size: 0.8rem; }
+.pill-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.pill-icon svg { width: 1.15rem; height: 1.15rem; flex: none; fill: currentColor; }
+
 /* Results: variety tabs, tables, and charts */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
 .tab {
@@ -355,7 +456,7 @@ figure.diagram figcaption {
 .tab:hover { border-color: var(--accent); }
 .tab.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-#results-root h3 { margin-top: 1.6rem; }
+#results-root h3 { margin-top: 2.6rem; margin-bottom: 0.6rem; }
 #results-root h4 { margin: 1.25rem 0 0; font-size: 1rem; }
 .results-note { color: var(--muted); font-size: 0.9rem; }
 .results-table th, .results-table td { white-space: nowrap; }
@@ -379,7 +480,9 @@ details.values summary { cursor: pointer; color: var(--muted); font-size: 0.9rem
 .ch-ring { fill: none; stroke: var(--c); stroke-width: 2; }
 .ch-bar { fill: var(--c); }
 .ch-val { fill: var(--text); font: 600 10px var(--font); text-anchor: middle; stroke: var(--bg); stroke-width: 3px; paint-order: stroke; }
-.ch-ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ch-ref { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; }
+.ch-ref.r1 { stroke: var(--ref-1); }
+.ch-ref.r2 { stroke: var(--ref-2); }
 .ch-legend {
   list-style: none;
   margin: 0.75rem 0 0.25rem;
@@ -392,6 +495,96 @@ details.values summary { cursor: pointer; color: var(--muted); font-size: 0.9rem
 .ch-legend li { display: flex; align-items: center; gap: 0.4rem; margin: 0; text-align: left; }
 .ch-swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--c); }
 .ch-swatch-ref { width: 1.2rem; height: 0; border-top: 2px dashed var(--muted); }
+.ch-swatch-ref.r1 { border-top-color: var(--ref-1); }
+.ch-swatch-ref.r2 { border-top-color: var(--ref-2); }
+
+/* Results: takeaway line and confusion matrices */
+.takeaway {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  text-align: left;
+}
+.results-table td.tuned { white-space: normal; min-width: 9rem; }
+
+/* Confusion matrices: one picker, one row of three grids at a time */
+.cm-tabs { margin: 0 0 0.75rem; gap: 0.4rem; }
+.cm-tabs .tab { padding: 0.3rem 0.85rem; font-size: 0.85rem; }
+.cm-panel[hidden] { display: none; }
+.cm-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: center; margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--muted); }
+.cm-swatch { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border-radius: 3px; vertical-align: -0.1em; }
+.cm-swatch.good { background: var(--cm-good); }
+.cm-swatch.bad { background: var(--cm-bad); }
+.cm-card { margin: 1.5rem 0 0; }   /* Baselines / Methods groups: plain sections, the cards are the grids */
+#results-root .cm-card h4 { margin: 0; }
+.cm-card .results-note { margin: 0.15rem 0 0.75rem; }
+.cm-tabs { justify-content: center; }
+.cm-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.25rem;
+  margin: 0.5rem 0 0;
+}
+figure.cm {
+  flex: 1 1 14rem;
+  max-width: 16rem;
+  margin: 0;
+  padding: 0.75rem 0.6rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+figure.cm {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+figure.cm:hover,
+figure.cm:has(:focus-visible) {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  border-color: var(--accent);
+}
+figure.cm figcaption { margin-bottom: 0.35rem; font-size: 0.9rem; font-weight: 600; text-align: center; }
+.cm-table { table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 0.85rem; }
+.cm-table thead td { width: 4.2rem; padding: 0; border: 0; background: none; }
+.cm-table th {
+  padding: 0.2rem;
+  border: 0;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+}
+.cm-table td {
+  padding: 0.55rem 0.25rem;
+  border: 0;
+  border-radius: 0.4rem;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--text);
+  background: color-mix(in srgb, var(--cm-c) var(--mix), var(--surface));
+}
+.cm-table td.good { --cm-c: var(--cm-good); }
+.cm-table td.bad { --cm-c: var(--cm-bad); }
+.cm-table td { transition: filter 0.2s ease, box-shadow 0.2s ease; }
+.cm-table td:hover {   /* a hovered square lights up with a ring in its own color */
+  filter: brightness(1.2) saturate(1.15);
+  box-shadow: 0 0 0 2px var(--cm-c);
+}
+.cm-table td b { display: block; font-size: 1.05rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cm-table td span { display: block; font-size: 0.72rem; }
+.icon-github {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  background-color: currentColor;
+  --gh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--gh) center / contain no-repeat;
+  mask: var(--gh) center / contain no-repeat;
+}
 
 /* 8. FOOTER -------------------------------------------------------------- */
 footer {
@@ -400,9 +593,16 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;
+  text-align: center;
 }
 
 /* 9. RESPONSIVE ---------------------------------------------------------- */
+@media (max-width: 52rem) {
+  .team-grid { grid-template-columns: 1fr; }   /* member cards stack */
+}
+@media (max-width: 26rem) {
+  .team-head { flex-direction: column; align-items: flex-start; }   /* photo above the name */
+}
 @media (max-width: 40rem) {
   .brand { display: none; }
   .theme-toggle { padding: 0.45rem; }
