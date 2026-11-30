@@ -57,13 +57,20 @@ ai-project-170/
 │   └── rice_per_weather.csv
 │
 ├── images/
+│   ├── franchesca.png
+│   ├── von.png
+│   ├── mikhail.png
 │   ├── hero-rice.jpg
 │   ├── icon-moon.png
-│   └── icon-sun.png
+│   ├── icon-sun.png
+│   └── icon.png
 │
 ├── results/
+│   ├── knn_output.txt
 │   ├── knn.json
+│   ├── naive_bayes_output.txt
 │   ├── naive_bayes.json
+│   ├── perceptron_output.txt
 │   ├── perceptron.json
 │   └── results.js
 │
