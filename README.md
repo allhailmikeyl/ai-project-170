@@ -60,6 +60,7 @@ ai-project-170/
 │   ├── franchesca.png
 │   ├── von.png
 │   ├── mikhail.png
+│   ├── nestor.png
 │   ├── hero-rice.jpg
 │   ├── icon-moon.png
 │   ├── icon-sun.png
