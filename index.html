@@ -822,19 +822,27 @@
           </p>
 
           <h3>Gaussian Naive Bayes</h3>
-          <p>Across the three rice varieties, the weather-only Naive Bayes model had accuracy scores 
-            ranging from 0.376 to 0.453 and macro-F1 scores from 0.372 to 0.446. It performed best for 
-            well-milled and regular-milled rice, while the price-weather model performed better for special rice. 
-            The price-weather model obtained accuracy scores from 0.386 to 0.429 and macro-F1 scores from 0.385 to 0.420. 
-            Finally, price-only scored the lowest, with an accuracy of 0.333-0.375 and macro-F1 of 0.326-0.358. 
-            Given these results, Naive Bayes did not outperform the persistence baseline in any configuration. 
-            One possible factor is the label distribution difference between the training and test sets. 
-            It can be observed that “up” appears less frequently in the training labels (43% to 48%) compared to the 
-            testing labels (68% to 74%). As Naive Bayes uses the class prior calculated from the training phase during 
-            testing, this mismatch can skew the prediction toward the opposite class or label (“not up”) (Roque, 2018). 
-            Aside from this, assigning regional prices to cities may have caused price and label information to be 
-            repeated. As a result, regions with more cities may have more influence on the class priors and feature 
-            statistics (mean and variance) that Naive Bayes learns.
+          <p>
+            Across the three rice varieties, the weather-only Naive Bayes model
+            had accuracy scores ranging from 0.376 to 0.453 and macro-F1 scores
+            from 0.372 to 0.446. It performed best for well-milled and
+            regular-milled rice, while the price-weather model performed better
+            for special rice. The price-weather model obtained accuracy scores
+            from 0.386 to 0.429 and macro-F1 scores from 0.385 to 0.420.
+            Finally, price-only scored the lowest, with an accuracy of
+            0.333-0.375 and macro-F1 of 0.326-0.358. Given these results, Naive
+            Bayes did not outperform the persistence baseline in any
+            configuration. One possible factor is the label distribution
+            difference between the training and test sets. It can be observed
+            that “up” appears less frequently in the training labels (43% to
+            48%) compared to the testing labels (68% to 74%). As Naive Bayes
+            uses the class prior calculated from the training phase during
+            testing, this mismatch can skew the prediction toward the opposite
+            class or label (“not up”) (Roque, 2018). Aside from this, assigning
+            regional prices to cities may have caused price and label
+            information to be repeated. As a result, regions with more cities
+            may have more influence on the class priors and feature statistics
+            (mean and variance) that Naive Bayes learns.
           </p>
 
           <h3>Perceptron</h3>
@@ -896,7 +904,47 @@
 
         <section id="conclusion">
           <h2>Conclusion</h2>
-          <p class="placeholder">Coming soon.</p>
+          <p>
+            This study aimed to determine whether historical rice prices and
+            weather conditions could be used to predict monthly rice price
+            movements in the Philippines. Using rice price data from the PSA and
+            weather data from 137 Philippine cities, we prepared a dataset
+            covering 2020 to 2023 and evaluated three machine learning
+            algorithms: K-Nearest Neighbors, Gaussian Naive Bayes, and
+            Perceptron. We compared price-only, weather-only, and combined
+            feature sets across well-milled, regular-milled, and special rice
+            varieties.
+          </p>
+          <p>
+            The results showed that Perceptron generally performed best among
+            the three implemented algorithms, achieving the highest Macro-F1
+            scores of 0.503 for well-milled rice using weather-only features,
+            0.510 for regular-milled rice using price-only features, and 0.504
+            for special rice using price-only features. However, the results
+            also showed that weather features did not consistently improve
+            prediction across all rice varieties. The persistence baseline,
+            which relied on the previous month's price movement, performed
+            better than the best learned model for well-milled and special rice,
+            while Perceptron slightly outperformed it for regular-milled rice.
+            These findings indicate that recent price movements are useful for
+            predicting future price direction, but the relationship between
+            weather conditions and rice price changes is not consistent across
+            varieties.
+          </p>
+          <p>
+            The main contribution of this study is its comparative evaluation of
+            historical price and weather features for predicting rice price
+            movements using Philippine data. Through data preprocessing,
+            implementation of the algorithms, and time-based testing, the study
+            provided insight into the strengths and limitations of these
+            approaches. Although the models did not produce consistently high
+            predictive performance, the results highlight the difficulty of
+            forecasting rice prices using limited features and emphasize the
+            need to consider other factors, such as supply, demand,
+            transportation costs, and government policies. Future studies may
+            improve on this work by incorporating more years of data and
+            additional economic and agricultural variables.
+          </p>
         </section>
 
         <section id="references">
@@ -968,10 +1016,14 @@
             >
           </p>
           <p class="ref">
-            Roque, L. (2023, January 18). <em>Naive Bayes from scratch with TensorFlow.</em> 
-            Towards Data Science. 
-            <a href=https://towardsdatascience.com/naive-bayes-from-scratch-with-tensorflow-6e04c5a25947>
-            https://towardsdatascience.com/naive-bayes-from-scratch-with-tensorflow-6e04c5a25947</a>
+            Roque, L. (2023, January 18).
+            <em>Naive Bayes from scratch with TensorFlow.</em>
+            Towards Data Science.
+            <a
+              href="https://towardsdatascience.com/naive-bayes-from-scratch-with-tensorflow-6e04c5a25947"
+            >
+              https://towardsdatascience.com/naive-bayes-from-scratch-with-tensorflow-6e04c5a25947</a
+            >
           </p>
           <p class="ref">
             Reyes, C. M., Sobrevinas, A. B., Bancolita, J., &amp; De Jesus, J.
@@ -1064,6 +1116,7 @@
                 <li>
                   Gathered the references and the review of related literature
                 </li>
+                <li>Wrote the conclusion section</li>
               </ul>
             </article>
             <article class="card team-card">
