@@ -163,8 +163,65 @@
       <main>
         <section id="abstract">
           <h2>Abstract</h2>
-          <p>Coming soon.</p>
-          <p class="placeholder">Key findings: coming soon.</p>
+          <p>
+            Rice is a foundational staple food and product of the Philippines,
+            and its prices in the market serve as an indicator of economic
+            stability and food security for the general population (Cororatron
+            et al., 2018). Our topic addresses the problem of rice crop prices
+            in the Philippines experiencing high volatility given the factor of
+            climate variability. Rice prices are highly sensitive to the
+            availability of crop supply, which is highly affected by the
+            country’s severe exposure to climate variability (Nguyen et al.,
+            2024). Our goal is to design and train a model that is able to
+            predict the changes in the cost of rice crops in different regions
+            in the Philippines using data from each respective location. This
+            aims to address the gap in understanding whether integrating local,
+            short-term weather data can accurately predict shifts in crop prices
+            before they actually occur.
+          </p>
+          <p>
+            To achieve this, we collected and processed historical rice price
+            data from the Philippine Statistics Authority (PSA) and weather data
+            from 137 Philippine cities, covering the period from 2020 to 2023.
+            The dataset was prepared by combining monthly rice prices with
+            corresponding weather conditions, focusing on well-milled,
+            regular-milled, and special rice varieties. We then implemented
+            three machine learning algorithms from scratch: K-Nearest Neighbors,
+            Gaussian Naive Bayes, and Perceptron. These algorithms were
+            evaluated using price-only, weather-only, and combined price and
+            weather feature sets to determine which information contributed more
+            to predicting the direction of rice price movements in the following
+            month.
+          </p>
+          <p>
+            The results showed that Perceptron generally performed best among
+            the implemented learning algorithms. However, weather features did
+            not consistently improve prediction across all rice varieties, as
+            price-only features performed better for regular-milled and special
+            rice, while weather-only features performed best for well-milled
+            rice. We also compared our models against baseline predictions,
+            where the persistence baseline performed competitively and even
+            surpassed the best learned models for well-milled and special rice.
+            These findings suggest that recent price movements remain useful in
+            predicting future price direction, while weather conditions alone
+            may not be sufficient to explain changes in rice prices.
+          </p>
+          <p>
+            Overall, this study provides a comparative evaluation of historical
+            rice prices and weather conditions as features for predicting rice
+            price movements in the Philippines. Through the implementation and
+            testing of different algorithms, we were able to examine the
+            potential and limitations of using these factors for short-term
+            prediction. Our findings highlight the complexity of rice price
+            movements and provide a basis for future studies that may
+            incorporate additional economic and agricultural variables to
+            improve prediction.
+          </p>
+          <p class="keywords">
+            <strong>Keywords:</strong> Weather, Rice, Price, Rice Price
+            Prediction, Philippine Rice Prices, Machine Learning, K-Nearest
+            Neighbors, Gaussian Naive Bayes, Perceptron, Comparative Evaluation
+          </p>
         </section>
 
         <section id="problem">
