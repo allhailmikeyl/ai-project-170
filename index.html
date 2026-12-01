@@ -862,7 +862,26 @@
           </p>
 
           <h3>Perceptron</h3>
-          <p class="placeholder">Coming soon.</p>
+          <p>Throughout testing the three rice varieties, the perceptron model did 
+            not meaningfully outperform the persistence baseline in any configuration. 
+            The test macro-F1 ranges from 0.446 to 0.510 compared with 0.498 to 0.517 
+            for persistence. Although one configuration was above persistence 
+            (price-only regular-milled rice, 0.510 against 0.498), the gap of 0.012 is 
+            too small to count as an improvement. While weather-only scored 0.472 to 0.503, 
+            price-plus-weather raised the score only for well-milled, from 0.446 to 0.50 and 
+            simultaneously lowered it for regular-milled (0.510 to 0.483) and special rice 
+            (0.504 to 0.493). Accuracy (0.455 to 0.632) should be read up against the class balance.
+             Since “up” made up 68% to 74% of the 2023 labels, always predicting “up” would 
+             give 0.73 to 0.74 accuracy. The configuration with the highest accuracy, 
+             (weather-only well-milled rice, 0.632) only caught around 80% of the real 
+             rises but only 22% of the non-rises, because it predicted “up” for 79% of the test 
+             rows. This still falls short of the expected accuracy from always predicting “up” 
+             for this setup. Since the data is likely not linearly separable, the final weights 
+             also depend on the last rows seen. A voted perceptron might perform better than 
+             using the final weights, and that averaging the weights may improve stability 
+             (Freund & Schapire, 1999). Given these results, an averaged perceptron or features 
+             which potentially carry more signal, such as weather from prior months or a longer 
+             price history, can allow for better predictions while using a perceptron.</p>
 
           <h3>Synthesis and Limitations</h3>
           <p>
